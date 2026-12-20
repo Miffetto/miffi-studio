@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+.env*
+*.local
+score.json
+*.exe
+*.zip
+*.token

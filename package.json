@@ -1,0 +1,34 @@
+{
+  "name": "miffi-studio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app/main.cjs",
+  "scripts": {
+    "test": "node --test test.cjs",
+    "start": "electron .",
+    "build": "node build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Miffetto/miffi-studio.git"
+  },
+  "keywords": [],
+  "author": "Miffetto",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Miffetto/miffi-studio/issues"
+  },
+  "homepage": "https://github.com/Miffetto/miffi-studio#readme",
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "electron": "44.9.3",
+    "lucide-static": "1.94.0",
+    "pe-library": "2.0.3",
+    "prettier": "3.10.3",
+    "resedit": "3.1.1",
+    "sharp": "0.35.6"
+  },
+  "productName": "Miffi Studio",
+  "private": true
+}
