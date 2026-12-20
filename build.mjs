@@ -1,3 +1,4 @@
+import electron from "electron";
 import fs from "node:fs";
 import sharp from "sharp";
 import { NtExecutable, NtExecutableResource } from "pe-library";
@@ -14,7 +15,7 @@ ico[12] = 32;
 ico.writeUInt32LE(png.length, 14);
 ico[18] = 22;
 const exe = NtExecutable.from(
-  fs.readFileSync("node_modules/electron/dist/electron.exe"),
+  fs.readFileSync(electron),
   { ignoreCert: true },
 );
 const res = NtExecutableResource.from(exe);
