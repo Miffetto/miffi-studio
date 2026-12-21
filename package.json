@@ -1,12 +1,14 @@
 {
   "name": "miffi-studio",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "description": "",
-  "main": "app/main.cjs",
+  "main": "start.cjs",
   "scripts": {
-    "test": "node --test test.cjs",
+    "test": "node --test test.cjs studio.test.cjs tests/game.test.cjs tests/update.test.cjs",
+    "test:ui": "electron tests/ui.cjs",
     "start": "electron .",
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "package:update": "node scripts/package-update.cjs"
   },
   "repository": {
     "type": "git",

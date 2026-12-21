@@ -2,209 +2,378 @@
 <html lang="ru">
   <meta charset="utf-8" /><meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' https://static-cdn.jtvnw.net https://cdn.7tv.app;object-src 'none';base-uri 'none'"
+    content="default-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' https://static-cdn.jtvnw.net https://cdn.7tv.app https://cdn.betterttv.net https://cdn.frankerfacez.com;object-src 'none';base-uri 'none'"
   /><title>Miffi Studio</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="game.css" />
   <body>
+    <svg style="display: none" aria-hidden="true">
+      <symbol id="i-game" viewBox="0 0 24 24">
+        <path d="M6 11h4m-2-2v4m7-1h.01M18 10h.01" />
+        <path
+          d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"
+        />
+      </symbol>
+      <symbol id="i-panel-left" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18" />
+      </symbol>
+      <symbol id="i-panel-right" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M15 3v18" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 17v5" />
+        <path
+          d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
+        />
+      </symbol>
+      <symbol id="i-minimize-2" viewBox="0 0 24 24">
+        <path d="m14 10 7-7" />
+        <path d="M20 10h-6V4" />
+        <path d="m3 21 7-7" />
+        <path d="M4 14h6v6" />
+      </symbol>
+      <symbol id="i-maximize-2" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="m21 3-7 7" />
+        <path d="m3 21 7-7" />
+        <path d="M9 21H3v-6" />
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="i-square" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="i-messages-square" viewBox="0 0 24 24">
+        <path
+          d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
+        />
+        <path
+          d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"
+        />
+      </symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24">
+        <path
+          d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+        />
+      </symbol>
+      <symbol id="i-chart-no-axes-combined" viewBox="0 0 24 24">
+        <path d="M12 16v5" />
+        <path d="M16 14.639V21" />
+        <path d="M20 10.656V21" />
+        <path
+          d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"
+        />
+        <path d="M4 18.463V21" />
+        <path d="M8 14.656V21" />
+      </symbol>
+      <symbol id="i-chart-no-axes-column" viewBox="0 0 24 24">
+        <path d="M5 21v-6" />
+        <path d="M12 21V3" />
+        <path d="M19 21V9" />
+      </symbol>
+      <symbol id="i-radio" viewBox="0 0 24 24">
+        <path d="M16.247 7.761a6 6 0 0 1 0 8.478" />
+        <path d="M19.075 4.933a10 10 0 0 1 0 14.134" />
+        <path d="M4.925 19.067a10 10 0 0 1 0-14.134" />
+        <path d="M7.753 16.239a6 6 0 0 1 0-8.478" />
+        <circle cx="12" cy="12" r="2" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path
+          d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+        />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path
+          d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
+        />
+      </symbol>
+      <symbol id="i-flask-conical" viewBox="0 0 24 24">
+        <path
+          d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"
+        />
+        <path d="M6.453 15h11.094" />
+        <path d="M8.5 2h7" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="m21 21-4.34-4.34" />
+        <circle cx="11" cy="11" r="8" />
+      </symbol>
+      <symbol id="i-sliders-horizontal" viewBox="0 0 24 24">
+        <path d="M10 5H3" />
+        <path d="M12 19H3" />
+        <path d="M14 3v4" />
+        <path d="M16 17v4" />
+        <path d="M21 12h-9" />
+        <path d="M21 19h-5" />
+        <path d="M21 5h-7" />
+        <path d="M8 10v4" />
+        <path d="M8 12H3" />
+      </symbol>
+      <symbol id="i-trash-2" viewBox="0 0 24 24">
+        <path d="M10 11v6" />
+        <path d="M14 11v6" />
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+        <path d="M3 6h18" />
+        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      </symbol>
+      <symbol id="i-user-plus" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <line x1="19" x2="19" y1="8" y2="14" />
+        <line x1="22" x2="16" y1="11" y2="11" />
+      </symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24">
+        <path d="M12 7v14" />
+        <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />
+        <path
+          d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"
+        />
+        <rect x="3" y="7" width="18" height="4" rx="1" />
+      </symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24">
+        <path d="M10.5 3 8 9l4 13 4-13-2.5-6" />
+        <path
+          d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"
+        />
+        <path d="M2 9h20" />
+      </symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24">
+        <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+        <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+        <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+        <path d="M4 22h16" />
+        <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+        <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path
+          d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"
+        />
+      </symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24">
+        <path
+          d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"
+        />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path
+          d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+        />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5" />
+      </symbol>
+      <symbol id="i-check-check" viewBox="0 0 24 24">
+        <path d="M18 6 7 17l-5-5" />
+        <path d="m22 10-7.5 7.5L13 16" />
+      </symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 7h10v10" />
+        <path d="M7 17 17 7" />
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 5v14" />
+        <path d="m19 12-7 7-7-7" />
+      </symbol>
+      <symbol id="i-send-horizontal" viewBox="0 0 24 24">
+        <path d="M22 12H6" />
+        <path
+          d="M3.1 5.43a1 1 0 0 1 1.28-1.35l17 7a1 1 0 0 1 0 1.84l-17 7a1 1 0 0 1-1.28-1.35l2.5-5.28a3 3 0 0 0 0-2.58z"
+        />
+      </symbol>
+      <symbol id="i-external-link" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24">
+        <path
+          d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+        />
+        <path d="M20 2v4" />
+        <path d="M22 4h-4" />
+        <circle cx="4" cy="20" r="2" />
+      </symbol>
+      <symbol id="i-audio-lines" viewBox="0 0 24 24">
+        <path d="M2 10v3" />
+        <path d="M6 6v11" />
+        <path d="M10 3v18" />
+        <path d="M14 8v7" />
+        <path d="M18 5v13" />
+        <path d="M22 10v3" />
+      </symbol>
+    </svg>
+
     <header>
-      <img src="cat.png" width="36" /><b>Miffi <span>Studio</span></b
-      ><small id="status">Локально</small><span class="space"></span
-      ><button id="pin" title="Поверх окон">Закрепить</button
-      ><button id="compact" title="Ctrl + Alt + K">Компактный чат</button
-      ><button id="connect" class="primary">Подключить Twitch</button>
+      <img id="mascot" src="cat.png" alt="" width="31" /><b
+        >Miffi <span>Studio</span></b
+      >
+      <button id="leftToggle" title="Левая панель">
+        <svg aria-hidden="true"><use href="#i-panel-left" /></svg>
+      </button>
+      <small id="status">Локально</small><span class="space"></span>
+      <button id="game" title="Игровой чат" aria-haspopup="dialog">
+        <svg aria-hidden="true"><use href="#i-game" /></svg
+        ><span>Игровой чат</span>
+      </button>
+      <button id="pin" title="Поверх окон">
+        <svg aria-hidden="true"><use href="#i-pin" /></svg>
+      </button>
+      <button id="compact" title="Компактный чат">
+        <svg aria-hidden="true"><use href="#i-minimize-2" /></svg>
+      </button>
+      <button id="rightToggle" title="Правая панель">
+        <svg aria-hidden="true"><use href="#i-panel-right" /></svg>
+      </button>
+      <button id="connect" class="primary">Подключить Twitch</button>
+      <div class="windows">
+        <button id="min" title="Свернуть">
+          <svg aria-hidden="true"><use href="#i-minus" /></svg></button
+        ><button id="max" title="Развернуть">
+          <svg aria-hidden="true"><use href="#i-square" /></svg></button
+        ><button id="hide" title="Скрыть в трей">
+          <svg aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
+      </div>
     </header>
     <main>
       <nav>
-        <strong>miffetto</strong><small id="online">Нет подключения</small>
+        <div class="identity">
+          <span class="userpic">M</span>
+          <div>
+            <strong>miffetto</strong><small id="online">Нет подключения</small>
+          </div>
+        </div>
         <h4>Эфир</h4>
         <button data-page="chat" class="active">
-          <svg
-            class="lucide lucide-messages-square"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
-            />
-            <path
-              d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"
-            />
-          </svg>
-          Чат <span id="count"></span></button
-        ><button data-page="activity">
-          <svg
-            class="lucide lucide-activity"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
-            />
-          </svg>
-          События</button
-        ><button data-page="votes">
-          <svg
-            class="lucide lucide-chart-no-axes-column"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M5 21v-6" />
-            <path d="M12 21V3" />
-            <path d="M19 21V9" />
-          </svg>
-          Голосования</button
-        ><button data-page="broadcast">
-          <svg
-            class="lucide lucide-radio"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M16.247 7.761a6 6 0 0 1 0 8.478" />
-            <path d="M19.075 4.933a10 10 0 0 1 0 14.134" />
-            <path d="M4.925 19.067a10 10 0 0 1 0-14.134" />
-            <path d="M7.753 16.239a6 6 0 0 1 0-8.478" />
-            <circle cx="12" cy="12" r="2" />
-          </svg>
-          Трансляция
+          <svg aria-hidden="true"><use href="#i-messages-square" /></svg
+          >Чат<span id="count"></span>
         </button>
-        <h4>Управление</h4>
+        <button data-page="activity">
+          <svg aria-hidden="true"><use href="#i-activity" /></svg>События<span
+            id="unread"
+          ></span>
+        </button>
+        <button data-page="analytics">
+          <svg aria-hidden="true"><use href="#i-chart-no-axes-combined" /></svg
+          >Статистика
+        </button>
+        <button data-page="votes">
+          <svg aria-hidden="true"><use href="#i-chart-no-axes-column" /></svg
+          >Голосования
+        </button>
+        <button data-page="broadcast">
+          <svg aria-hidden="true"><use href="#i-radio" /></svg>Трансляция
+        </button>
+        <span class="space"></span>
+        <button data-page="donate">
+          <svg aria-hidden="true"><use href="#i-heart" /></svg>DonationAlerts
+        </button>
         <button data-page="settings">
-          <svg
-            class="lucide lucide-settings"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-            />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          Настройки</button
-        ><button data-open="bot">
-          <svg
-            class="lucide lucide-bot"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M12 8V4H8" />
-            <rect width="16" height="12" x="4" y="8" rx="2" />
-            <path d="M2 14h2" />
-            <path d="M20 14h2" />
-            <path d="M15 13v2" />
-            <path d="M9 13v2" />
-          </svg>
-          Бот Miffi ↗</button
-        ><button data-page="donate">
-          <svg
-            class="lucide lucide-heart"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
-            />
-          </svg>
-          DonationAlerts
+          <svg aria-hidden="true"><use href="#i-settings" /></svg>Настройки
         </button>
-        <span class="space"></span
-        ><button id="demo">
-          <svg
-            class="lucide lucide-flask-conical"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"
-            />
-            <path d="M6.453 15h11.094" />
-            <path d="M8.5 2h7" />
-          </svg>
-          Деморежим
+        <button id="demo">
+          <svg aria-hidden="true"><use href="#i-flask-conical" /></svg
+          ><span id="demoLabel">Деморежим</span>
         </button>
       </nav>
+      <div
+        class="split"
+        id="left"
+        role="separator"
+        aria-label="Ширина меню"
+        aria-orientation="vertical"
+        tabindex="0"
+      ></div>
       <section id="chat" class="page">
         <div class="bar">
           <h2>Чат</h2>
-          <span class="space"></span><button id="modes">Режимы чата</button
-          ><button id="clear" title="Очистить чат">Очистить</button>
+          <span class="space"></span>
+          <button id="find" title="Поиск по истории · Ctrl+F">
+            <svg aria-hidden="true"><use href="#i-search" /></svg>
+          </button>
+          <button id="modes" title="Режимы чата">
+            <svg aria-hidden="true"><use href="#i-sliders-horizontal" /></svg>
+          </button>
+          <button id="clear" title="Очистить чат">
+            <svg aria-hidden="true"><use href="#i-trash-2" /></svg>
+          </button>
+        </div>
+        <div class="tabs" id="filters">
+          <button data-filter="all" class="selected">Все</button
+          ><button data-filter="mentions">Упоминания</button
+          ><button data-filter="friends">Друзья</button>
+        </div>
+        <div id="finder" hidden>
+          <input
+            type="search"
+            id="query"
+            placeholder="Сообщение или ник"
+            autocomplete="off"
+            maxlength="500"
+          /><button title="Закрыть поиск · Esc" id="cancelFind">
+            <svg aria-hidden="true"><use href="#i-x" /></svg>
+          </button>
         </div>
         <div id="messages"></div>
+        <button id="toEnd" hidden>
+          <svg aria-hidden="true"><use href="#i-arrow-down" /></svg> К новым
+        </button>
         <form id="send">
           <input
             placeholder="Написать в чат…"
             maxlength="500"
             required
             autocomplete="off"
-          /><button class="primary">Отправить</button>
+          /><button class="primary" title="Отправить · Enter">
+            <svg aria-hidden="true"><use href="#i-send-horizontal" /></svg>
+          </button>
         </form>
       </section>
       <section class="page inner" id="activity" hidden>
-        <h2>События за сеанс</h2>
-        <p>Фолловеры, подписки и рейды после подключения.</p>
+        <div class="heading">
+          <h2>События</h2>
+          <button id="markAll">
+            <svg aria-hidden="true"><use href="#i-check-check" /></svg>
+            Прочитать все
+          </button>
+        </div>
+        <div class="toolbar">
+          <select id="typeFilter" aria-label="Тип события"></select
+          ><label><input id="onlyNew" type="checkbox" /> Непрочитанные</label>
+        </div>
         <div id="feed"></div>
+        <button id="more" hidden>Показать ещё</button>
+      </section>
+      <section class="page inner" id="analytics" hidden>
+        <div class="heading">
+          <h2>Статистика</h2>
+          <select id="period" aria-label="Период">
+            <option value="show">По эфирам</option>
+            <option value="day">По дням</option>
+            <option value="week">По неделям</option>
+            <option value="month">По месяцам</option>
+          </select>
+        </div>
+        <div id="report"></div>
+        <div id="past"></div>
       </section>
       <section class="page inner" id="donate" hidden>
         <h2>DonationAlerts</h2>
         <p>
           Для чтения последних 20 донатов нужен отдельный OAuth-токен с правом
-          oauth-donation-index. Он хранится в памяти до отключения или выхода из
-          приложения.
+          oauth-donation-index. Сохранение входа можно включить в настройках.
         </p>
         <button data-open="donate">Кабинет DonationAlerts ↗</button>
         <form id="da">
@@ -270,26 +439,170 @@
           ><button class="primary">Обновить на Twitch</button>
         </form>
       </section>
+
       <section class="page inner" id="settings" hidden>
         <h2>Настройки</h2>
-        <p>Прозрачность окна</p>
-        <input type="range" min="35" max="100" value="100" id="opacity" />
-        <label
-          ><input type="checkbox" id="startup" /> Запускать вместе с
-          Windows</label
-        >
-        <h3>Управление поверх игры</h3>
-        <div id="keys"></div>
-        <button id="pass">Пропускать клики</button>
-        <p>
-          Чтобы вернуть управление, нажми значок кота в трее. Для игры используй
-          оконный режим без рамки.
-        </p>
-        <h3>Подключение Twitch</h3>
-        <p id="warning"></p>
-        <button id="disconnect">Отключить Twitch</button>
+        <details open>
+          <summary>Внешний вид</summary>
+          <label>Цвет акцента<input type="color" data-pref="accent" /></label>
+          <label
+            >Шрифт<select data-pref="font">
+              <option>Manrope</option>
+              <option>Segoe UI</option>
+              <option>Arial</option>
+              <option>Consolas</option>
+            </select></label
+          >
+          <label
+            >Размер текста<input
+              type="range"
+              min="12"
+              max="20"
+              data-pref="size"
+          /></label>
+          <label
+            >Плотность<select data-pref="density">
+              <option value="dense">Компактная</option>
+              <option value="normal">Обычная</option>
+              <option value="airy">Свободная</option>
+            </select></label
+          >
+          <label
+            >Прозрачность окна<input
+              type="range"
+              min="35"
+              max="100"
+              data-pref="opacity"
+          /></label>
+          <label>Анимации<input type="checkbox" data-pref="motion" /></label>
+          <label>Аватары<input type="checkbox" data-pref="avatars" /></label>
+        </details>
+        <details>
+          <summary>Панели и блоки</summary>
+          <label
+            >Меню слева<input type="checkbox" data-pref="showLeft"
+          /></label>
+          <label
+            >Панель справа<input type="checkbox" data-pref="showRight"
+          /></label>
+          <label
+            >Сводка эфира<input type="checkbox" data-pref="summary"
+          /></label>
+          <label
+            >Последние события<input type="checkbox" data-pref="events"
+          /></label>
+          <label
+            >Модерация<input type="checkbox" data-pref="moderation"
+          /></label>
+          <label>Пульт Dota 2<input type="checkbox" data-pref="dota" /></label>
+          <p>
+            Потяни за край панели или выдели его клавишей Tab и нажми ← или →.
+          </p>
+        </details>
+        <details>
+          <summary>Чат и оповещения</summary>
+          <label
+            >Звук при упоминании<input
+              type="checkbox"
+              data-pref="sound" /></label
+          ><label
+            >Громкость<input
+              type="range"
+              min="0"
+              max="100"
+              data-pref="volume" /></label
+          ><button id="testSound">
+            <svg aria-hidden="true"><use href="#i-audio-lines" /></svg>
+            Проверить звук
+          </button>
+          <h3>Дополнительные эмоции</h3>
+          <label>7TV<input type="checkbox" data-pref="seven" /></label>
+          <label>BetterTTV<input type="checkbox" data-pref="bttv" /></label>
+          <label>FrankerFaceZ<input type="checkbox" data-pref="ffz" /></label>
+          <h3>Друзья</h3>
+          <div id="friends"></div>
+          <form id="friendForm" class="toolbar">
+            <input
+              required
+              maxlength="25"
+              pattern="[a-zA-Z0-9_]{1,25}"
+              placeholder="Логин Twitch"
+            /><input
+              type="color"
+              value="#81dabe"
+              aria-label="Цвет друга"
+            /><button title="Добавить друга">
+              <svg aria-hidden="true"><use href="#i-plus" /></svg>
+            </button>
+          </form>
+        </details>
+        <details>
+          <summary>Вход и история</summary>
+          <label
+            >Запоминать вход на этом ПК<input
+              type="checkbox"
+              data-pref="remember"
+          /></label>
+          <p>
+            Токены Twitch и DonationAlerts шифруются средствами Windows.
+            Отключение сохранения удалит их с диска.
+          </p>
+          <label
+            >Хранить историю<select data-pref="days">
+              <option value="1">1 день</option>
+              <option value="7">7 дней</option>
+              <option value="30">30 дней</option>
+              <option value="90">90 дней</option>
+              <option value="365">365 дней</option>
+            </select></label
+          >
+          <p>
+            Чат, события и статистика хранятся локально. При сокращении срока
+            старые записи удаляются.
+          </p>
+          <p id="warning"></p>
+          <button id="disconnect">Отключить Twitch</button>
+        </details>
+        <details>
+          <summary>Окно и горячие клавиши</summary>
+          <label
+            >Запускать с Windows<input type="checkbox" id="startup"
+          /></label>
+          <div id="keys"></div>
+          <button id="gameSettings">Настроить игровой чат</button>
+          <p>
+            Во время игры клики всегда проходят сквозь чат. Чтобы вернуться,
+            нажми значок кота в трее или сочетание для показа окна.
+          </p>
+        </details>
+        <details>
+          <summary>Бот и пульт Dota 2</summary>
+          <p>
+            Подключай только свои локальные программы. Для чата они не нужны.
+          </p>
+          <div id="services"></div>
+        </details>
+        <details>
+          <summary>Обновления</summary>
+          <p id="release" role="status" aria-live="polite"></p>
+          <button id="updates">Проверить обновления</button>
+          <button id="later" hidden>Позже</button>
+          <button data-open="releases">
+            GitHub <svg aria-hidden="true"><use href="#i-external-link" /></svg>
+          </button>
+        </details>
       </section>
+      <div
+        class="split"
+        id="right"
+        role="separator"
+        aria-label="Ширина сводки"
+        aria-orientation="vertical"
+        tabindex="0"
+      ></div>
       <aside>
+        <div id="snapshot"></div>
+        <div id="latest"></div>
         <div id="stats">
           <h4>Dota 2　 /　 Стрим</h4>
           <div class="rating">
@@ -312,9 +625,11 @@
             ><button data-open="mmr">Пульт ↗</button>
           </div>
         </div>
-        <h4>Модерация</h4>
-        <p>Нажми на сообщение в чате, чтобы открыть карточку зрителя.</p>
-        <button id="unban">Снять бан по нику</button>
+        <div id="modBlock">
+          <h4>Модерация</h4>
+          <p>Нажми на сообщение в чате, чтобы открыть карточку зрителя.</p>
+          <button id="unban">Снять бан по нику</button>
+        </div>
       </aside>
     </main>
     <dialog>
@@ -324,7 +639,79 @@
       </div>
       <div id="body"></div>
     </dialog>
-    <div id="toast" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="gamePanel" aria-labelledby="gameTitle">
+      <form method="dialog" class="bar">
+        <h2 id="gameTitle">Игровой чат</h2>
+        <span class="space"></span>
+        <button aria-label="Закрыть" title="Закрыть">
+          <svg aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
+      </form>
+      <div class="gameBody">
+        <p>
+          Только текст поверх игры. Без звука и анимаций. Все клики проходят в
+          игру.
+        </p>
+        <div class="gameSample">
+          <div id="sampleLines" class="quiet-lines"></div>
+        </div>
+        <div class="gameFields">
+          <div class="place">
+            <label id="where">Место на экране</label>
+            <div
+              id="field"
+              role="group"
+              tabindex="0"
+              aria-labelledby="where"
+              aria-describedby="placeHelp"
+            >
+              <span id="anchor"></span>
+            </div>
+            <small id="placeHelp">Кликни или нажми стрелки</small>
+          </div>
+          <div class="ranges">
+            <label
+              >Яркость <output id="outOpacity"></output
+              ><input
+                data-game="gameOpacity"
+                type="range"
+                min="20"
+                max="100"
+                step="1"
+            /></label>
+            <label
+              >Размер текста <output id="outSize"></output
+              ><input data-game="gameSize" type="range" min="12" max="19"
+            /></label>
+            <label
+              >Ширина <output id="outWidth"></output
+              ><input
+                data-game="gameWidth"
+                type="range"
+                min="220"
+                max="480"
+                step="2"
+            /></label>
+            <label
+              >Сообщения <output id="outCount"></output
+              ><input data-game="gameCount" type="range" min="2" max="6"
+            /></label>
+          </div>
+        </div>
+        <div class="gameKeys">
+          <span>Показать или скрыть чат</span><kbd id="gameKey"></kbd>
+          <span>Вернуться в Miffi Studio</span><kbd id="restoreKey"></kbd>
+        </div>
+        <p id="gameTip"></p>
+        <div class="gameActions">
+          <button id="resetGame">По умолчанию</button
+          ><button class="primary" id="startGame">Включить</button>
+        </div>
+      </div>
+    </dialog>
+    <script src="reports.js"></script>
     <script src="ui.js"></script>
+    <script src="game-settings.js"></script>
   </body>
 </html>

@@ -1,0 +1,52 @@
+@font-face {
+  font-family: Game;
+  src: url(manrope-latin-wght-normal.woff2);
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: Game;
+  src: url(manrope-cyrillic-wght-normal.woff2);
+  font-weight: 200 800;
+  unicode-range: U+0400-052F;
+}
+.ingame {
+  margin: 0;
+  background: transparent;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+}
+.quiet-lines {
+  font:
+    600 14px/1.4 Game,
+    "Segoe UI",
+    sans-serif;
+  width: 100%;
+  padding: 4px;
+  box-sizing: border-box;
+  color: #f1f2f4;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 4px #000,
+    0 0 1px #000;
+  filter: grayscale(1);
+}
+.quiet-lines > div {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  padding-inline: 2px;
+}
+.quiet-lines > div + div {
+  margin-top: 4px;
+}
+.quiet-lines bdi {
+  font-weight: 800;
+  color: #fff;
+}

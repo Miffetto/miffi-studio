@@ -3,7 +3,9 @@ import fs from "node:fs";
 import sharp from "sharp";
 import { NtExecutable, NtExecutableResource } from "pe-library";
 import { Data, Resource } from "resedit";
-const dest = "dist/Miffi Studio";
+const dest = process.argv.includes("--staging")
+  ? "dist/staging/Miffi Studio"
+  : "dist/Miffi Studio";
 const png = await sharp("app/cat.svg", { density: 192 })
   .resize(256)
   .png()
@@ -14,10 +16,7 @@ ico[2] = ico[4] = ico[10] = 1;
 ico[12] = 32;
 ico.writeUInt32LE(png.length, 14);
 ico[18] = 22;
-const exe = NtExecutable.from(
-  fs.readFileSync(electron),
-  { ignoreCert: true },
-);
+const exe = NtExecutable.from(fs.readFileSync(electron), { ignoreCert: true });
 const res = NtExecutableResource.from(exe);
 Resource.IconGroupEntry.replaceIconsForResource(
   res.entries,
@@ -32,4 +31,10 @@ fs.cpSync("node_modules/electron/dist", dest, {
 });
 fs.writeFileSync(dest + "/Miffi Studio.exe", Buffer.from(exe.generate()));
 fs.cpSync("app", dest + "/resources/app/app", { recursive: true });
-fs.copyFileSync("package.json", dest + "/resources/app/package.json");
+for (const name of [
+  "start.cjs",
+  "updater.cjs",
+  "update-key.pem",
+  "package.json",
+])
+  fs.copyFileSync(name, dest + "/resources/app/" + name);

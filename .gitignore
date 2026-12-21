@@ -7,3 +7,10 @@ score.json
 *.exe
 *.zip
 *.token
+*.dpapi
+*.miffi
+.updates/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
